@@ -25,7 +25,28 @@
       color: var(--text);
       font-family: 'Courier New', Courier, monospace;
       min-height: 100vh;
+      position: relative;
     }
+
+    /* ── YENİ: API & LIMIT MONİTÖRÜ ── */
+    .api-monitor {
+      position: fixed;
+      top: 80px;
+      right: 20px;
+      background: rgba(15, 19, 24, 0.85);
+      border: 1px solid var(--border);
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 12px;
+      color: var(--text2);
+      text-align: right;
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+    }
+    .api-monitor .api-row { display: flex; justify-content: space-between; gap: 16px; margin-bottom: 4px; }
+    .api-monitor .api-row:last-child { margin-bottom: 0; }
+    .api-val { font-weight: bold; color: var(--accent); transition: color 0.2s; }
 
     /* ── NAV ── */
     nav {
@@ -35,6 +56,9 @@
       padding: 18px 48px;
       border-bottom: 1px solid var(--border);
       background: var(--surface);
+      position: sticky;
+      top: 0;
+      z-index: 999;
     }
     .nav-logo { font-size: 16px; font-weight: bold; color: var(--text); letter-spacing: 0.04em; }
     .nav-logo span { color: var(--accent); }
@@ -50,92 +74,48 @@
     .nav-link:hover { border-color: var(--accent); color: var(--accent); }
 
     /* ── HERO ── */
-    .hero {
-      text-align: center;
-      padding: 100px 24px 80px;
-      max-width: 800px;
-      margin: 0 auto;
-    }
-    .hero-tag {
-      display: inline-block;
-      font-size: 11px;
-      color: var(--accent);
-      border: 1px solid var(--accent);
-      border-radius: 20px;
-      padding: 4px 14px;
-      margin-bottom: 28px;
-      letter-spacing: 0.1em;
-    }
-    .hero h1 {
-      font-size: clamp(28px, 5vw, 52px);
-      font-weight: bold;
-      color: var(--text);
-      line-height: 1.15;
-      margin-bottom: 20px;
-      letter-spacing: -0.01em;
-    }
+    .hero { text-align: center; padding: 100px 24px 80px; max-width: 800px; margin: 0 auto; }
+    .hero-tag { display: inline-block; font-size: 11px; color: var(--accent); border: 1px solid var(--accent); border-radius: 20px; padding: 4px 14px; margin-bottom: 28px; letter-spacing: 0.1em; }
+    .hero h1 { font-size: clamp(28px, 5vw, 52px); font-weight: bold; color: var(--text); line-height: 1.15; margin-bottom: 20px; letter-spacing: -0.01em; }
     .hero h1 span { color: var(--accent); }
-    .hero p {
-      font-size: 16px;
-      color: var(--text2);
-      line-height: 1.7;
-      margin-bottom: 40px;
-      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
-    }
+    .hero p { font-size: 16px; color: var(--text2); line-height: 1.7; margin-bottom: 40px; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
     .btn-group { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
-    .btn {
-      padding: 12px 28px;
-      border-radius: 8px;
-      font-size: 14px;
-      font-weight: bold;
-      text-decoration: none;
-      transition: opacity 0.2s, transform 0.1s;
-      font-family: inherit;
-    }
-    .btn:hover { opacity: 0.85; transform: translateY(-1px); }
-    .btn-primary { background: var(--accent); color: #080c10; }
+    .btn { padding: 12px 28px; border-radius: 8px; font-size: 14px; font-weight: bold; text-decoration: none; transition: opacity 0.2s, transform 0.1s; font-family: inherit; cursor: pointer; }
+    .btn:hover:not(:disabled) { opacity: 0.85; transform: translateY(-1px); }
+    .btn-primary { background: var(--accent); color: #080c10; border: none; }
     .btn-secondary { background: transparent; color: var(--text); border: 1px solid var(--border); }
     .btn-secondary:hover { border-color: var(--accent); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
     /* ── PROVIDERS ── */
-    .providers {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      padding: 0 24px 80px;
-    }
-    .provider-tag {
-      font-size: 12px;
-      color: var(--text3);
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      padding: 5px 12px;
-    }
+    .providers { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; padding: 0 24px 40px; }
+    .provider-tag { font-size: 12px; color: var(--text3); border: 1px solid var(--border); border-radius: 4px; padding: 5px 12px; }
+
+    /* ── YENİ: SİMÜLASYON PENCERESİ ── */
+    .sim-container { max-width: 900px; margin: 0 auto 80px; padding: 0 24px; }
+    .sim-window { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
+    .sim-header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; }
+    .sim-dots { display: flex; gap: 6px; }
+    .sim-dot { width: 12px; height: 12px; border-radius: 50%; }
+    .sim-title { font-size: 12px; color: var(--text3); font-family: -apple-system, sans-serif; font-weight: 500; }
+    
+    .sim-controls { padding: 16px; border-bottom: 1px solid var(--border); display: flex; gap: 12px; align-items: center; flex-wrap: wrap; background: #12171f; }
+    .sim-select { background: var(--surface); color: var(--text); border: 1px solid var(--border); padding: 8px 12px; border-radius: 6px; outline: none; font-family: inherit; font-size: 13px; }
+    
+    .sim-terminal { height: 280px; padding: 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; font-size: 13px; line-height: 1.6; }
+    .sim-log { animation: fadeIn 0.2s ease-in; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    
+    .c-sys { color: var(--text3); }
+    .c-info { color: var(--accent); }
+    .c-success { color: var(--accent2); }
+    .c-warn { color: var(--amber); }
 
     /* ── FEATURES ── */
     section { padding: 80px 24px; }
-    .section-title {
-      text-align: center;
-      font-size: 13px;
-      color: var(--accent);
-      letter-spacing: 0.12em;
-      margin-bottom: 48px;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-      max-width: 1000px;
-      margin: 0 auto;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 28px 24px;
-      transition: border-color 0.2s;
-    }
+    .section-title { text-align: center; font-size: 13px; color: var(--accent); letter-spacing: 0.12em; margin-bottom: 48px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; max-width: 1000px; margin: 0 auto; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 28px 24px; transition: border-color 0.2s; }
     .card:hover { border-color: #2e3a55; }
     .card-icon { font-size: 24px; margin-bottom: 14px; }
     .card h3 { font-size: 14px; color: var(--text); margin-bottom: 8px; font-family: inherit; }
@@ -143,82 +123,62 @@
 
     /* ── HOW IT WORKS ── */
     .steps { max-width: 700px; margin: 0 auto; }
-    .step {
-      display: flex;
-      gap: 20px;
-      padding: 24px 0;
-      border-bottom: 1px solid var(--border);
-    }
+    .step { display: flex; gap: 20px; padding: 24px 0; border-bottom: 1px solid var(--border); }
     .step:last-child { border-bottom: none; }
-    .step-num {
-      flex-shrink: 0;
-      width: 36px;
-      height: 36px;
-      background: var(--card);
-      border: 1px solid var(--accent);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 13px;
-      color: var(--accent);
-    }
+    .step-num { flex-shrink: 0; width: 36px; height: 36px; background: var(--card); border: 1px solid var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; color: var(--accent); }
     .step-content h4 { font-size: 14px; color: var(--text); margin-bottom: 6px; }
     .step-content p { font-size: 13px; color: var(--text2); line-height: 1.6; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
 
     /* ── INSTALL ── */
-    .install-box {
-      max-width: 600px;
-      margin: 0 auto;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-    }
-    .install-bar {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      padding: 10px 18px;
-      font-size: 11px;
-      color: var(--text3);
-    }
+    .install-box { max-width: 600px; margin: 0 auto; background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .install-bar { background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; font-size: 11px; color: var(--text3); }
     .install-body { padding: 20px 24px; }
     .install-body code { display: block; font-size: 14px; color: var(--accent2); margin-bottom: 6px; }
     .install-note { font-size: 12px; color: var(--text3); font-family: -apple-system, sans-serif; }
 
     /* ── CTA ── */
-    .cta {
-      text-align: center;
-      padding: 100px 24px;
-      border-top: 1px solid var(--border);
-    }
+    .cta { text-align: center; padding: 100px 24px; border-top: 1px solid var(--border); }
     .cta h2 { font-size: clamp(22px, 4vw, 38px); color: var(--text); margin-bottom: 14px; }
     .cta p { font-size: 14px; color: var(--text2); margin-bottom: 36px; font-family: -apple-system, sans-serif; }
 
     /* ── FOOTER ── */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 24px 48px;
-      text-align: center;
-      font-size: 12px;
-      color: var(--text3);
-      font-family: -apple-system, sans-serif;
-    }
+    footer { border-top: 1px solid var(--border); padding: 24px 48px; text-align: center; font-size: 12px; color: var(--text3); font-family: -apple-system, sans-serif; }
     footer a { color: var(--text3); text-decoration: none; }
     footer a:hover { color: var(--accent); }
 
-    /* ── DIVIDER ── */
     .divider { border: none; border-top: 1px solid var(--border); }
+
+    @media (max-width: 768px) {
+      .api-monitor { top: auto; bottom: 20px; right: 20px; transform: scale(0.85); transform-origin: bottom right; }
+    }
   </style>
 </head>
 <body>
+
+  <div class="api-monitor" id="apiMonitor">
+    <div class="api-row">
+      <span>AI PROVIDER</span>
+      <span><span id="monAi" class="api-val" style="color: var(--text);">GPT-4o</span></span>
+    </div>
+    <div class="api-row">
+      <span>GH RATE LIMIT</span>
+      <span><span id="monGh" class="api-val" style="color: var(--accent2);">4995</span> <span style="font-size: 10px;">/ 5000</span></span>
+    </div>
+    <div class="api-row">
+      <span>API LATENCY</span>
+      <span><span id="monPing" class="api-val" style="color: var(--accent2);">120</span> <span style="font-size: 10px;">ms</span></span>
+    </div>
+    <div class="api-row">
+      <span>REPOS UPDATED</span>
+      <span><span id="monUpdated" class="api-val" style="color: var(--amber);">0</span></span>
+    </div>
+  </div>
 
   <nav>
     <div class="nav-logo">◈ <span>RepoAI</span></div>
     <a class="nav-link" href="https://github.com/Eren-Oztk/github-ai-manager" target="_blank">GitHub →</a>
   </nav>
 
-  <!-- HERO -->
   <div class="hero">
     <div class="hero-tag">v1.0.0 · Python · Desktop GUI</div>
     <h1>GitHub Repolarını<br><span>AI ile Yönet</span></h1>
@@ -232,7 +192,6 @@
     </div>
   </div>
 
-  <!-- PROVIDERS -->
   <div class="providers">
     <span class="provider-tag">OpenAI GPT-4o</span>
     <span class="provider-tag">Anthropic Claude</span>
@@ -241,11 +200,42 @@
     <span class="provider-tag">9 Dil Desteği</span>
   </div>
 
+  <div class="sim-container">
+    <div class="sim-window">
+      <div class="sim-header">
+        <div class="sim-dots">
+          <div class="sim-dot" style="background: #FF5F56;"></div>
+          <div class="sim-dot" style="background: #FFBD2E;"></div>
+          <div class="sim-dot" style="background: #27C93F;"></div>
+        </div>
+        <div class="sim-title">RepoAI - Batch Processing</div>
+        <div style="width: 42px;"></div> </div>
+      
+      <div class="sim-controls">
+        <select class="sim-select" id="simProvider" onchange="document.getElementById('monAi').innerText = this.value">
+          <option>GPT-4o</option>
+          <option>Claude 3.5 Sonnet</option>
+          <option>Gemini 1.5 Pro</option>
+          <option>DeepSeek-Coder</option>
+        </select>
+        <select class="sim-select" id="simLang">
+          <option>Turkish</option>
+          <option>English</option>
+        </select>
+        <button class="btn btn-primary" style="padding: 8px 16px; font-size: 12px;" id="simBtn" onclick="startBatchUpdate()">▶ Otomatik Güncellemeyi Başlat</button>
+      </div>
+
+      <div class="sim-terminal" id="simTerm">
+        <div class="sim-log c-sys">[SYSTEM] UI başlatıldı. Hedef dil ve AI modeli seçildi.</div>
+        <div class="sim-log c-sys">[SYSTEM] Bekleniyor... İşlemi başlatmak için yukarıdaki butona tıklayın.</div>
+      </div>
+    </div>
+  </div>
+
   <hr class="divider">
 
-  <!-- FEATURES -->
   <section>
-    <div class="section-title">ÖZELLIKLER</div>
+    <div class="section-title">ÖZELLİKLER</div>
     <div class="grid">
       <div class="card">
         <div class="card-icon">🤖</div>
@@ -282,7 +272,6 @@
 
   <hr class="divider">
 
-  <!-- HOW IT WORKS -->
   <section>
     <div class="section-title">NASIL ÇALIŞIR?</div>
     <div class="steps">
@@ -319,7 +308,6 @@
 
   <hr class="divider">
 
-  <!-- INSTALL -->
   <section>
     <div class="section-title">KURULUM</div>
     <div class="install-box">
@@ -335,7 +323,6 @@
     </div>
   </section>
 
-  <!-- CTA -->
   <div class="cta">
     <h2>Hemen Dene</h2>
     <p>run.bat'ı indir, Python kur, başlat. Kurulum 2 dakika.</p>
@@ -349,6 +336,110 @@
     &nbsp;·&nbsp;
     <a href="https://github.com/Eren-Oztk/github-ai-manager/blob/main/LICENSE" target="_blank">MIT Lisans</a>
   </footer>
+
+  <script>
+    // Monitör Değişkenleri
+    const pingEl = document.getElementById('monPing');
+    const ghLimitEl = document.getElementById('monGh');
+    const updatedEl = document.getElementById('monUpdated');
+    
+    let currentPing = 120, targetPing = 120;
+    let ghLimit = 4995;
+    let updatedCount = 0;
+    let isProcessing = false;
+
+    // Gerçekçi Dalgalanma Döngüsü (API Latency)
+    setInterval(() => {
+      currentPing += (targetPing - currentPing) * 0.2 + (Math.random() * 20 - 10);
+      if (currentPing < 50) currentPing = 50 + Math.random() * 10;
+      
+      if (pingEl) {
+        pingEl.innerText = Math.round(currentPing);
+        pingEl.style.color = currentPing > 800 ? "var(--amber)" : "var(--accent2)";
+      }
+    }, 400);
+
+    // Simülasyon Senaryosu
+    const term = document.getElementById('simTerm');
+    
+    function log(msg, cls="c-sys") {
+      const div = document.createElement('div');
+      div.className = `sim-log ${cls}`;
+      div.innerHTML = msg;
+      term.appendChild(div);
+      term.scrollTop = term.scrollHeight;
+    }
+
+    async function startBatchUpdate() {
+      if (isProcessing) return;
+      isProcessing = true;
+      
+      const btn = document.getElementById('simBtn');
+      const provider = document.getElementById('simProvider').value;
+      const lang = document.getElementById('simLang').value;
+      
+      btn.disabled = true;
+      btn.innerText = "İşlem Sürüyor...";
+      term.innerHTML = ""; // Terminali temizle
+      
+      log(`[GITHUB] PyGithub üzerinden bağlantı kuruldu.`, "c-info");
+      await new Promise(r => setTimeout(r, 800));
+      log(`[GITHUB] Hesaptaki repolar taranıyor... Limit: ${ghLimit}/5000`, "c-sys");
+      
+      // GitHub'a ping attık
+      targetPing = 300; 
+      await new Promise(r => setTimeout(r, 1000));
+      targetPing = 120;
+
+      log(`[SUCCESS] 4 adet güncellenmemiş repo bulundu.`, "c-success");
+      await new Promise(r => setTimeout(r, 800));
+
+      const mockRepos = [
+        { name: "disk-indexer", desc: "Klasörleri taşımadan etiketleyip aramanı sağlayan Python aracı.", topics: "python, pyqt5, file-manager" },
+        { name: "yerli-dali-ui", desc: "Real-ESRGAN ve GFPGAN tabanlı AI upscale laboratuvar arayüzü.", topics: "ai, upscaler, gradio" },
+        { name: "GhostSniff-MEGA", desc: "Çift kart mimarili ESP32 WiFi & BLE analiz ve sızma testi donanımı.", topics: "esp32, cybersecurity, sniffer" },
+        { name: "n8n-binance-ai", desc: "OpenAI ve n8n ile çalışan otonom kripto futures sinyal botu.", topics: "crypto, n8n, trading-bot" }
+      ];
+
+      for (let i = 0; i < mockRepos.length; i++) {
+        const repo = mockRepos[i];
+        
+        log(`----------------------------------------`, "c-sys");
+        log(`[INFO] Repo işleniyor: <strong>${repo.name}</strong>`, "c-info");
+        await new Promise(r => setTimeout(r, 600));
+        
+        log(`[AI] ${provider} modeline README özeti gönderiliyor...`, "c-warn");
+        
+        // AI'a istek atılıyor (Ping Fırlar)
+        targetPing = 1200 + Math.random() * 500;
+        await new Promise(r => setTimeout(r, 1800)); // AI Düşünüyor
+        
+        log(`[AI] Yanıt alındı. Dil: ${lang}`, "c-success");
+        targetPing = 120; // Normale dön
+        await new Promise(r => setTimeout(r, 400));
+        
+        // GitHub'ı güncelle (Limit düşer)
+        ghLimit--;
+        ghLimitEl.innerText = ghLimit;
+        updatedCount++;
+        updatedEl.innerText = updatedCount;
+        
+        log(`[GITHUB] PATCH /repos/Eren-Oztk/${repo.name}`, "c-info");
+        log(`  ↳ Desc: "${repo.desc}"`, "c-sys");
+        log(`  ↳ Topics: [${repo.topics}]`, "c-sys");
+        log(`[SUCCESS] <strong>${repo.name}</strong> başarıyla güncellendi!`, "c-success");
+        
+        await new Promise(r => setTimeout(r, 1000));
+      }
+
+      log(`========================================`, "c-sys");
+      log(`[DONE] Tüm işlemler tamamlandı. 4 repo güncellendi.`, "c-success");
+      
+      btn.innerText = "▶ Tekrar Başlat";
+      btn.disabled = false;
+      isProcessing = false;
+    }
+  </script>
 
 </body>
 </html>
