@@ -1,0 +1,8 @@
+{
+  "username": "github-kullanici-adiniz",
+  "gh_token": "ghp_...",
+  "api_key": "sk-...",
+  "model": "claude-sonnet-4-6",
+  "language": "Türkçe",
+  "provider": "Claude"
+}

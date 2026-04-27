@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GitHub AI Repo Manager</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:      #080c10;
+      --surface: #0f1318;
+      --card:    #151a22;
+      --border:  #1e2535;
+      --accent:  #4F8EF7;
+      --accent2: #2ECC71;
+      --amber:   #F0A500;
+      --text:    #e8eaf2;
+      --text2:   #8a92b0;
+      --text3:   #4a5270;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Courier New', Courier, monospace;
+      min-height: 100vh;
+    }
+
+    /* ── NAV ── */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 48px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .nav-logo { font-size: 16px; font-weight: bold; color: var(--text); letter-spacing: 0.04em; }
+    .nav-logo span { color: var(--accent); }
+    .nav-link {
+      color: var(--text2);
+      text-decoration: none;
+      font-size: 13px;
+      padding: 8px 16px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .nav-link:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ── HERO ── */
+    .hero {
+      text-align: center;
+      padding: 100px 24px 80px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .hero-tag {
+      display: inline-block;
+      font-size: 11px;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      border-radius: 20px;
+      padding: 4px 14px;
+      margin-bottom: 28px;
+      letter-spacing: 0.1em;
+    }
+    .hero h1 {
+      font-size: clamp(28px, 5vw, 52px);
+      font-weight: bold;
+      color: var(--text);
+      line-height: 1.15;
+      margin-bottom: 20px;
+      letter-spacing: -0.01em;
+    }
+    .hero h1 span { color: var(--accent); }
+    .hero p {
+      font-size: 16px;
+      color: var(--text2);
+      line-height: 1.7;
+      margin-bottom: 40px;
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .btn-group { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      padding: 12px 28px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: bold;
+      text-decoration: none;
+      transition: opacity 0.2s, transform 0.1s;
+      font-family: inherit;
+    }
+    .btn:hover { opacity: 0.85; transform: translateY(-1px); }
+    .btn-primary { background: var(--accent); color: #080c10; }
+    .btn-secondary { background: transparent; color: var(--text); border: 1px solid var(--border); }
+    .btn-secondary:hover { border-color: var(--accent); }
+
+    /* ── PROVIDERS ── */
+    .providers {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 0 24px 80px;
+    }
+    .provider-tag {
+      font-size: 12px;
+      color: var(--text3);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 5px 12px;
+    }
+
+    /* ── FEATURES ── */
+    section { padding: 80px 24px; }
+    .section-title {
+      text-align: center;
+      font-size: 13px;
+      color: var(--accent);
+      letter-spacing: 0.12em;
+      margin-bottom: 48px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px 24px;
+      transition: border-color 0.2s;
+    }
+    .card:hover { border-color: #2e3a55; }
+    .card-icon { font-size: 24px; margin-bottom: 14px; }
+    .card h3 { font-size: 14px; color: var(--text); margin-bottom: 8px; font-family: inherit; }
+    .card p { font-size: 13px; color: var(--text2); line-height: 1.6; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
+
+    /* ── HOW IT WORKS ── */
+    .steps { max-width: 700px; margin: 0 auto; }
+    .step {
+      display: flex;
+      gap: 20px;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .step:last-child { border-bottom: none; }
+    .step-num {
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      background: var(--card);
+      border: 1px solid var(--accent);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      color: var(--accent);
+    }
+    .step-content h4 { font-size: 14px; color: var(--text); margin-bottom: 6px; }
+    .step-content p { font-size: 13px; color: var(--text2); line-height: 1.6; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
+
+    /* ── INSTALL ── */
+    .install-box {
+      max-width: 600px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .install-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 18px;
+      font-size: 11px;
+      color: var(--text3);
+    }
+    .install-body { padding: 20px 24px; }
+    .install-body code { display: block; font-size: 14px; color: var(--accent2); margin-bottom: 6px; }
+    .install-note { font-size: 12px; color: var(--text3); font-family: -apple-system, sans-serif; }
+
+    /* ── CTA ── */
+    .cta {
+      text-align: center;
+      padding: 100px 24px;
+      border-top: 1px solid var(--border);
+    }
+    .cta h2 { font-size: clamp(22px, 4vw, 38px); color: var(--text); margin-bottom: 14px; }
+    .cta p { font-size: 14px; color: var(--text2); margin-bottom: 36px; font-family: -apple-system, sans-serif; }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 48px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text3);
+      font-family: -apple-system, sans-serif;
+    }
+    footer a { color: var(--text3); text-decoration: none; }
+    footer a:hover { color: var(--accent); }
+
+    /* ── DIVIDER ── */
+    .divider { border: none; border-top: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-logo">◈ <span>RepoAI</span></div>
+    <a class="nav-link" href="https://github.com/Eren-Oztk/github-ai-manager" target="_blank">GitHub →</a>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-tag">v1.0.0 · Python · Desktop GUI</div>
+    <h1>GitHub Repolarını<br><span>AI ile Yönet</span></h1>
+    <p>
+      Tüm GitHub repolarının açıklaması ve topic'lerini yapay zeka ile otomatik oluştur.
+      OpenAI, Claude, Gemini ve DeepSeek desteğiyle — tek arayüzden.
+    </p>
+    <div class="btn-group">
+      <a class="btn btn-primary" href="https://github.com/Eren-Oztk/github-ai-manager/releases">İndir (run.bat)</a>
+      <a class="btn btn-secondary" href="https://github.com/Eren-Oztk/github-ai-manager">Kaynak Kodu</a>
+    </div>
+  </div>
+
+  <!-- PROVIDERS -->
+  <div class="providers">
+    <span class="provider-tag">OpenAI GPT-4o</span>
+    <span class="provider-tag">Anthropic Claude</span>
+    <span class="provider-tag">Google Gemini</span>
+    <span class="provider-tag">DeepSeek</span>
+    <span class="provider-tag">9 Dil Desteği</span>
+  </div>
+
+  <hr class="divider">
+
+  <!-- FEATURES -->
+  <section>
+    <div class="section-title">ÖZELLIKLER</div>
+    <div class="grid">
+      <div class="card">
+        <div class="card-icon">🤖</div>
+        <h3>Çoklu AI Desteği</h3>
+        <p>OpenAI, Claude, Gemini ve DeepSeek arasında tek tıkla geçiş. İstediğin modeli seç.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">⚡</div>
+        <h3>Toplu Güncelleme</h3>
+        <p>Tüm repolarını otomatik olarak AI ile güncelleyip GitHub'a tek seferde kaydet.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🔍</div>
+        <h3>Değişiklik Önizleme</h3>
+        <p>AI önerisi gelmeden önce eski ve yeni içeriği yan yana gör, karar ver.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🌍</div>
+        <h3>9 Dil</h3>
+        <p>Türkçe, İngilizce, Almanca, İspanyolca, Fransızca, Rusça, Portekizce, Japonca, Çince.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🔎</div>
+        <h3>Anlık Arama</h3>
+        <p>Yüzlerce repo arasında yazarken filtrelen, istediğine hızla ulaş.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">💾</div>
+        <h3>Ayar Hafızası</h3>
+        <p>Token, API key ve tercihler config.json'a kaydedilir, her açılışta hazır gelir.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- HOW IT WORKS -->
+  <section>
+    <div class="section-title">NASIL ÇALIŞIR?</div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h4>GitHub API'den repo listesi çekilir</h4>
+          <p>PyGithub üzerinden hesabındaki tüm repolar ve README içerikleri alınır.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h4>README AI'ya gönderilir</h4>
+          <p>README'nin ilk 2000 karakteri seçilen AI sağlayıcısına prompt olarak iletilir.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h4>AI açıklama ve topic üretir</h4>
+          <p>Seçtiğin dilde 1-2 cümlelik description ve 5-7 İngilizce topic önerisi gelir.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <h4>GitHub'a kaydedilir</h4>
+          <p>Onaylamanın ardından GitHub API'ye PATCH isteği gönderilir, repo anında güncellenir.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- INSTALL -->
+  <section>
+    <div class="section-title">KURULUM</div>
+    <div class="install-box">
+      <div class="install-bar">terminal — windows</div>
+      <div class="install-body">
+        <code>&gt; run.bat</code>
+        <p class="install-note">Python yüklüyse kütüphaneler otomatik kurulur ve uygulama başlar.</p>
+        <br>
+        <code>&gt; pip install customtkinter PyGithub requests</code>
+        <code>&gt; python github_info.py</code>
+        <p class="install-note">Manuel kurulum için yukarıdaki komutları kullan.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta">
+    <h2>Hemen Dene</h2>
+    <p>run.bat'ı indir, Python kur, başlat. Kurulum 2 dakika.</p>
+    <div class="btn-group">
+      <a class="btn btn-primary" href="https://github.com/Eren-Oztk/github-ai-manager">GitHub'da Görüntüle</a>
+    </div>
+  </div>
+
+  <footer>
+    Built by <a href="https://github.com/Eren-Oztk" target="_blank">Eren-Oztk</a>
+    &nbsp;·&nbsp;
+    <a href="https://github.com/Eren-Oztk/github-ai-manager/blob/main/LICENSE" target="_blank">MIT Lisans</a>
+  </footer>
+
+</body>
+</html>
